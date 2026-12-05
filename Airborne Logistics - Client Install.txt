@@ -1,0 +1,38 @@
+Airborne Logistics client setup for Nuclear Option on Windows
+
+Stay on a stock game install for our first fuel, ammo, and flare test.
+Follow the steps below after I send you the AirborneLogistics.dll build
+with client support. We'll use it to test the shared resupply map UI.
+
+1. Close Nuclear Option. In Steam, open Library, right-click Nuclear
+   Option, then choose Manage > Browse local files. This opens the folder
+   containing NuclearOption.exe. Use the same game version as the host.
+   Our current test version is 0.34.6 (Steam build 26327221).
+
+2. If BepInEx 5.4.23.5 Windows x64 is already working in this game, skip
+   to step 4. Otherwise download BepInEx_win_x64_5.4.23.5.zip from the
+   official BepInEx release and extract its contents directly into the
+   game folder. The BepInEx folder and winhttp.dll should sit alongside
+   NuclearOption.exe.
+   https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5
+
+3. Launch Nuclear Option from Steam, wait for the main menu, then quit.
+   In the game folder, check that BepInEx\LogOutput.log was created.
+   If it's missing, check that the ZIP contents are beside the game EXE
+   and that you used the Windows x64 archive.
+   https://docs.bepinex.dev/articles/user_guide/installation/index.html
+
+4. Copy the AirborneLogistics.dll I send you into BepInEx\plugins.
+   Create the plugins folder if needed. If you've installed a previous
+   copy, replace it and keep any backup outside the plugins folder.
+   Follow any client settings included with the DLL.
+
+5. Relaunch the game. Open BepInEx\LogOutput.log and look for a line
+   showing that BepInEx loaded Airborne Logistics. Join my private
+   mission and select my faction. Once the tanker is on station, check
+   for a resupply ring on the cockpit minimap and tanker status on the
+   expanded tactical map. If either is missing, send me LogOutput.log
+   from that run and tell me which map you checked.
+
+To remove Airborne Logistics, close the game and move AirborneLogistics.dll
+out of BepInEx\plugins.
