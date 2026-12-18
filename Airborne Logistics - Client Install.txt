@@ -7,7 +7,7 @@ with client support. We'll use it to test the shared resupply map UI.
 1. Close Nuclear Option. In Steam, open Library, right-click Nuclear
    Option, then choose Manage > Browse local files. This opens the folder
    containing NuclearOption.exe. Use the same game version as the host.
-   Our current test version is 0.34.6 (Steam build 26327221).
+   Our current test version is 0.35 (Steam build 27462665).
 
 2. If BepInEx 5.4.23.5 Windows x64 is already working in this game, skip
    to step 4. Otherwise download BepInEx_win_x64_5.4.23.5.zip from the

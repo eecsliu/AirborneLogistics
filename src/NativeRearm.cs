@@ -154,7 +154,7 @@ namespace AirborneLogistics
 
         internal static bool IsEligible(WeaponStation station) =>
             IsReadable(station) && !station.Cargo && IsConventional(station.WeaponInfo, station.Weapons[0]) &&
-            station.Weapons.All(weapon => weapon.Rearmable && !(weapon is MountedCargo) &&
+            station.Weapons.All(weapon => weapon.Rearmable && !(weapon is UnitCargo) &&
                 IsConventional(weapon.info, weapon) && (weapon is MountedMissile) == (station.Weapons[0] is MountedMissile));
 
         private static bool IsConventional(WeaponInfo info, Weapon weapon) =>

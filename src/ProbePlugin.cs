@@ -12,13 +12,13 @@ using UnityEngine;
 
 namespace AirborneLogistics
 {
-    [BepInPlugin(PluginId, "Airborne Logistics Probe", "0.6.12")]
+    [BepInPlugin(PluginId, "Airborne Logistics Probe", "0.6.13")]
     [BepInDependency(GroundControlId, BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class ProbePlugin : BaseUnityPlugin
     {
         private const string PluginId = "dev.airborne-logistics.probe";
         private const string GroundControlId = "com.groundcontrol.rts";
-        private const string TestedBuild = "0.34.6";
+        private const string TestedBuild = "0.35";
         private ConfigEntry<bool> enabledAtStartup = null!;
         private ConfigEntry<int> playerIndex = null!;
         private ConfigEntry<int> stationIndex = null!;
@@ -153,7 +153,7 @@ namespace AirborneLogistics
 
         private void RunProbe(bool inspect, bool fuel, bool rearm)
         {
-            var network = NetworkManagerNuclearOption.i;
+            var network = NetworkManagerNuclearOption.IsLoaded ? NetworkManagerNuclearOption.i : null;
             if (network == null || network.Server == null || !network.Server.Active || !MissionManager.IsRunning ||
                 !GameManager.GetLocalPlayer(out Player host) || host == null || !host.IsServer)
             {

@@ -29,6 +29,7 @@ namespace AirborneLogistics
         private ResupplyZone? temporaryZone;
         private AircraftResupplyZone? attachedZone;
         private FactionHQ? faction;
+        private Mission? activeMission;
         private string? repositionNotice;
         private float repositionNoticeUntil;
         private readonly Dictionary<Player, DwellState> tracking = new();
@@ -71,7 +72,6 @@ namespace AirborneLogistics
             mapPath = config.Bind(Section, "MapPath", "", "Map path printed in the log when placing a test zone.").Value.Trim();
             string centers = config.Bind(Section, "Centers", "", "Global x,y,z centers in meters, separated by |. Requires MapPath.").Value;
             LoadFixedZones(centers);
-            MissionManager.onMissionLoad += OnMissionLoad;
         }
 
         internal bool OwnsTanker(Aircraft aircraft) => aircraftSpawner.OwnsAircraft(aircraft);
@@ -90,13 +90,19 @@ namespace AirborneLogistics
             bool attach = attachmentKey.Value.IsDown();
             bool reposition = DynamicMap.mapMaximized && repositionKey.Value.IsDown();
             bool spawn = !reposition && aircraftSpawner.IsRequested;
-            var network = NetworkManagerNuclearOption.i;
-            if (network == null || network.Server == null || !network.Server.Active || !MissionManager.IsRunning)
+            var network = NetworkManagerNuclearOption.IsLoaded ? NetworkManagerNuclearOption.i : null;
+            if (network == null || network.Server == null || !network.Server.Active || !MissionManager.IsRunning || MissionManager.CurrentMission == null)
             {
                 ResetMission();
                 if (toggle || attach || spawn)
                     log.LogWarning("Test zones require a running hosted mission.");
                 return;
+            }
+
+            if (activeMission != MissionManager.CurrentMission)
+            {
+                ResetMission();
+                activeMission = MissionManager.CurrentMission;
             }
 
             if (!GameManager.GetLocalPlayer(out Player host) || host == null || !host.IsServer)
@@ -130,9 +136,7 @@ namespace AirborneLogistics
                 return;
             }
 
-            string? currentMap = SceneSingleton<MapSettingsManager>.i?.MapLoader?.CurrentMap.Path;
-            if (string.IsNullOrWhiteSpace(currentMap))
-                currentMap = network.MapKey?.Path;
+            string? currentMap = network.MapKey?.Path;
             if (string.IsNullOrWhiteSpace(currentMap))
                 currentMap = MissionManager.CurrentMission?.MapKey.Path;
             bool useFixedZones = fixedZones.Count > 0 && string.Equals(mapPath, currentMap, StringComparison.Ordinal);
@@ -380,14 +384,12 @@ namespace AirborneLogistics
             repositionNotice = null;
             aircraftSpawner.Reset();
             faction = null;
+            activeMission = null;
             markers?.Hide();
         }
 
-        private void OnMissionLoad(Mission _) => ResetMission();
-
         public void Dispose()
         {
-            MissionManager.onMissionLoad -= OnMissionLoad;
             aircraftSpawner.Dispose();
             markers?.Dispose();
         }

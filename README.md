@@ -1,7 +1,7 @@
-# Airborne Logistics 0.6.12
+# Airborne Logistics 0.6.13
 
-Airborne resupply prototype for **Nuclear Option 0.34.6**, Steam build
-**26327221**, using **BepInEx 5 x64 Mono** on the listen host. Stationary and
+Airborne resupply prototype for **Nuclear Option 0.35**, Steam build
+**27462665**, using **BepInEx 5 x64 Mono** on the listen host. Stationary and
 aircraft-attached zones are available in solo hosted missions. A configured AI
 tanker can spawn when the mission starts. Manual controls are available for
 the host and stock-remote replication test. In private co-op, the host manages
@@ -21,7 +21,7 @@ The default is `0.5`, with `0` for mute and `1` for full volume.
 ## Build and install
 
 The 0.4.0 MVP archive includes that release's prebuilt DLL and
-`AirborneLogistics.MVP.cfg`. Build from source for 0.6.12. With BepInEx
+`AirborneLogistics.MVP.cfg`. Build from source for 0.6.13. With BepInEx
 installed, replace your existing Airborne Logistics DLL, or copy the built DLL
 into the game's `BepInEx/plugins` directory for a fresh install.
 For a fresh setup, copy the sample into `BepInEx/config` as
@@ -49,9 +49,9 @@ not install the plugin. Use a private session with consenting testers.
 
 ## Ground Control RTS
 
-Install [Ground Control RTS 1.0.0.5](https://github.com/simonsimme/Ground-Controll-RTS/releases/tag/1.0.0.5)
-alongside Airborne Logistics. Extract the full `GroundControlRts` folder
-into `BepInEx/plugins` so the bundled missions stay beside its DLL.
+For Nuclear Option 0.35, use a compatible build of Ground Control RTS alongside
+Airborne Logistics. The local compatibility build appears as **Field Command 0.35 Port**
+in BepInEx. Keep the bundled Ground Control missions beside the plugin DLL.
 
 With both plugins loaded, the default Airborne Logistics diagnostics use
 **Left Ctrl + Insert** (inspect), **Left Ctrl + Page Up** (refuel), and

@@ -429,7 +429,7 @@ namespace AirborneLogistics
 
             var loadout = new Loadout();
             for (int index = 0; index < hardpoints.Length; index++)
-                loadout.weapons.Add(null);
+                loadout.mounts.Add(Loadout.Mount.Empty);
 
             Aircraft? spawned;
             bool localFallback = false;
@@ -539,7 +539,7 @@ namespace AirborneLogistics
                         faction.ModifyUnitSupply(definition, 1);
                     try
                     {
-                        accepted = hangar.TrySpawnAircraft(null, definition, default, loadout, 1f).Allowed;
+                        accepted = hangar.TrySpawnAircraft(null, definition, default, loadout, null, 1f).Allowed;
                     }
                     finally
                     {
